@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.hongxi</groupId>
+    <artifactId>boxship-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>boxship-broker</artifactId>
+  <name>boxship-broker</name>
+  <description>单 broker 装配与 Metadata / Produce / Fetch / ListOffsets handler</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.hongxi</groupId>
+      <artifactId>boxship-protocol</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.hongxi</groupId>
+      <artifactId>boxship-storage</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.hongxi</groupId>
+      <artifactId>boxship-network</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.kafka</groupId>
+      <artifactId>kafka-clients</artifactId>
+    </dependency>
+    <!-- 故意不带日志实现：broker 是被依赖的库，谁运行谁提供 slf4j binding。
+         示例侧统一在 boxship-samples 里声明 logback-classic 并放 logback.xml。
+         直接跑 BrokerServer#main 而 classpath 上没实现时，slf4j 退化成 NOP，
+         服务照常工作，只是不打日志 -->
+  </dependencies>
+</project>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <property name="log.context.name" value="boxship-sample-roundtrip"/>
+    <property name="log.charset" value="UTF-8"/>
+    <property name="log.pattern" value="%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"/>
+
+    <contextName>${log.context.name}</contextName>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder charset="${log.charset}">
+            <pattern>${log.pattern}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 复用 kafka-clients 意味着官方客户端那套日志也在 classpath 上：
+         NetworkClient / Sender / Fetcher 在 DEBUG 下每个请求每个 batch 都打一行。
+         而这个示例里 producer、consumer 和 broker 跑在同一个 JVM，不压住的话
+         boxship 自己的日志会被淹掉。WARN 刚好留下断连、metadata 重试这类真要看的。 -->
+    <logger name="org.apache.kafka" level="WARN"/>
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+</configuration>
