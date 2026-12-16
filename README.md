@@ -31,7 +31,8 @@ kalaok-parent
 ├── kalaok-storage              Log / LogSegment / OffsetIndex / 恢复
 ├── kalaok-broker               装配 + 5 个 RPC handler
 └── kalaok-samples              pom 聚合：可运行示例，不发 sources jar、不 deploy
-    └── kalaok-sample-roundtrip 官方客户端 produce → consume
+    ├── kalaok-sample-roundtrip 官方客户端 produce → consume
+    └── kalaok-sample-bench     官方客户端闭环压测（默认同 JVM 内嵌 broker）
 ```
 
 依赖方向：`samples → broker → {protocol, storage, network} → kafka-clients`。
@@ -70,6 +71,16 @@ java -cp target/classes:$(cat cp.txt) org.hongxi.kalaok.sample.roundtrip.RoundTr
 ```
 
 IDE 里直接跑 `RoundTripMain#main` 也一样。
+
+跑压测（默认同 JVM 内嵌 broker，free-run 15s，报吞吐 / send 延迟 / 是否丢消息）：
+
+```bash
+cd kalaok-samples/kalaok-sample-bench
+mvn dependency:build-classpath -Dmdep.outputFile=cp.txt
+java -cp target/classes:$(cat cp.txt) org.hongxi.kalaok.sample.bench.KalaokBenchmark
+```
+
+参数全部走 `-D`：`partitions` / `producers` / `consumers` / `duration` / `msgSize` / `acks` / `compression` / `lingerMs` / `batchSize`。想压一个外部 broker 就加 `-Dbootstrap=host:port`，此时不再启本地实例。M1 的三条硬边界（producer 关幂等、consumer 只能 `assign`、没有 AdminClient）由 benchmark 自己兜住，参数上不用管。
 
 单独启一个 broker：
 

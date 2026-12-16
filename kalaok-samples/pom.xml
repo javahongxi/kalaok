@@ -18,6 +18,7 @@
 
   <modules>
     <module>kalaok-sample-roundtrip</module>
+    <module>kalaok-sample-bench</module>
   </modules>
 
   <properties>
