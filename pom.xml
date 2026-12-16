@@ -5,19 +5,19 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>org.hongxi</groupId>
-  <artifactId>boxship-parent</artifactId>
+  <artifactId>kalaok-parent</artifactId>
   <version>0.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
-  <name>boxship</name>
+  <name>kalaok</name>
   <description>纯 Java 手写 Kafka 服务端</description>
 
   <modules>
-    <module>boxship-network</module>
-    <module>boxship-protocol</module>
-    <module>boxship-storage</module>
-    <module>boxship-broker</module>
-    <module>boxship-samples</module>
+    <module>kalaok-network</module>
+    <module>kalaok-protocol</module>
+    <module>kalaok-storage</module>
+    <module>kalaok-broker</module>
+    <module>kalaok-samples</module>
   </modules>
 
   <properties>
@@ -49,29 +49,29 @@
 
       <dependency>
         <groupId>org.hongxi</groupId>
-        <artifactId>boxship-network</artifactId>
+        <artifactId>kalaok-network</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>org.hongxi</groupId>
-        <artifactId>boxship-protocol</artifactId>
+        <artifactId>kalaok-protocol</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>org.hongxi</groupId>
-        <artifactId>boxship-storage</artifactId>
+        <artifactId>kalaok-storage</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>org.hongxi</groupId>
-        <artifactId>boxship-broker</artifactId>
+        <artifactId>kalaok-broker</artifactId>
         <version>${project.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
 
   <!-- 每个模块都要打日志，slf4j-api 在这里统一继承下去；
-       日志实现（logback）只给 boxship-samples 下的可运行示例，库模块不绑实现 -->
+       日志实现（logback）只给 kalaok-samples 下的可运行示例，库模块不绑实现 -->
   <dependencies>
     <dependency>
       <groupId>org.slf4j</groupId>

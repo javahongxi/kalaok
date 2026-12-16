@@ -1,4 +1,4 @@
-# boxship
+# kalaok
 
 纯 Java 手写 Kafka 服务端。
 
@@ -13,7 +13,7 @@
 
 ## 复用了什么，自己写了什么
 
-| 来自 `kafka-clients` | boxship 自己写 |
+| 来自 `kafka-clients` | kalaok 自己写 |
 | --- | --- |
 | `common.message.*RequestData` / `*ResponseData`：由 message spec 生成的消息类，字段级编解码 | **线程模型**：`Acceptor` + `Processor`，形状对齐官方 `SocketServer`，但请求处理内联在 Processor 线程里，不经 `RequestChannel` 队列 |
 | `common.protocol.ApiKeys` / `Errors` | **分发与版本校验**：`RequestDispatcher` / `SupportedApis` / `ApiHandler` / `ApiResult` |
@@ -25,20 +25,20 @@
 ## 模块结构
 
 ```
-boxship-parent
-├── boxship-network              Acceptor / Processor / Selector 装配
-├── boxship-protocol             ApiVersions 精确宣告 + 请求路由
-├── boxship-storage              Log / LogSegment / OffsetIndex / 恢复
-├── boxship-broker               装配 + 5 个 RPC handler
-└── boxship-samples              pom 聚合：可运行示例，不发 sources jar、不 deploy
-    └── boxship-sample-roundtrip 官方客户端 produce → consume
+kalaok-parent
+├── kalaok-network              Acceptor / Processor / Selector 装配
+├── kalaok-protocol             ApiVersions 精确宣告 + 请求路由
+├── kalaok-storage              Log / LogSegment / OffsetIndex / 恢复
+├── kalaok-broker               装配 + 5 个 RPC handler
+└── kalaok-samples              pom 聚合：可运行示例，不发 sources jar、不 deploy
+    └── kalaok-sample-roundtrip 官方客户端 produce → consume
 ```
 
 依赖方向：`samples → broker → {protocol, storage, network} → kafka-clients`。
 
-按里程碑还会加入 `boxship-replication`（M2）、`boxship-raft`（M3）、`boxship-group`（M4/M5）。**benchmark 也收在 `boxship-samples` 下**（`boxship-sample-bench`），因为它和示例一样是"可运行的应用而非要发布的库"，共用同一套 skip 配置。
+按里程碑还会加入 `kalaok-replication`（M2）、`kalaok-raft`（M3）、`kalaok-group`（M4/M5）。**benchmark 也收在 `kalaok-samples` 下**（`kalaok-sample-bench`），因为它和示例一样是"可运行的应用而非要发布的库"，共用同一套 skip 配置。
 
-日志分层：四个库模块只继承根 pom 的 `slf4j-api`，不绑任何实现；`logback-classic` 只在 `boxship-samples` 聚合里声明，`logback.xml` 归各示例自己放——避免库 jar 里的配置覆盖下游应用的日志设置。
+日志分层：四个库模块只继承根 pom 的 `slf4j-api`，不绑任何实现；`logback-classic` 只在 `kalaok-samples` 聚合里声明，`logback.xml` 归各示例自己放——避免库 jar 里的配置覆盖下游应用的日志设置。
 
 ## 里程碑
 
@@ -64,9 +64,9 @@ mvn clean install
 跑 M1 示例（启 broker → 写 100 条 → 读回来逐条比对，退出码 0/1 表结果）：
 
 ```bash
-cd boxship-samples/boxship-sample-roundtrip
+cd kalaok-samples/kalaok-sample-roundtrip
 mvn dependency:build-classpath -Dmdep.outputFile=cp.txt
-java -cp target/classes:$(cat cp.txt) org.hongxi.boxship.sample.roundtrip.RoundTripMain
+java -cp target/classes:$(cat cp.txt) org.hongxi.kalaok.sample.roundtrip.RoundTripMain
 ```
 
 IDE 里直接跑 `RoundTripMain#main` 也一样。
@@ -74,10 +74,10 @@ IDE 里直接跑 `RoundTripMain#main` 也一样。
 单独启一个 broker：
 
 ```bash
-java -cp ... org.hongxi.boxship.broker.BrokerServer 9092 /tmp/boxship-data
+java -cp ... org.hongxi.kalaok.broker.BrokerServer 9092 /tmp/kalaok-data
 ```
 
-`boxship-broker` 故意不带日志实现，单独跑时要自己往 classpath 上加一个 slf4j binding，否则 slf4j 退化成 NOP——服务照常工作，只是不打日志。
+`kalaok-broker` 故意不带日志实现，单独跑时要自己往 classpath 上加一个 slf4j binding，否则 slf4j 退化成 NOP——服务照常工作，只是不打日志。
 
 ## 几个刻意的设计决定
 
